@@ -37,6 +37,9 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
-    // Google's prebuilt WebRTC library (audio/video capture, codecs, ICE/DTLS/SRTP stack).
-    implementation("org.webrtc:google-webrtc:1.0.32006")
+    // Prebuilt WebRTC library (audio/video capture, codecs, ICE/DTLS/SRTP stack).
+    // The original org.webrtc:google-webrtc artifact was only ever published to
+    // JCenter, which shut down in 2022, so it's no longer resolvable. This is a
+    // maintained drop-in replacement that keeps the same org.webrtc.* package.
+    implementation("io.getstream:stream-webrtc-android:1.3.10")
 }

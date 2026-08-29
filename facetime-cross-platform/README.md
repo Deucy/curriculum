@@ -21,9 +21,12 @@ same protocol) directly.
   two clients into a "room" and forwards SDP offers/answers and ICE
   candidates between them. It never touches audio/video media itself, and
   it doesn't care what platform either client is — it only relays JSON.
-- **`android/`** — Native Android app (Kotlin) using Google's
-  [`google-webrtc`](https://webrtc.googlesource.com/src) library and OkHttp
-  for the WebSocket signaling connection.
+- **`android/`** — Native Android app (Kotlin) using the
+  [`stream-webrtc-android`](https://github.com/GetStream/webrtc-android)
+  library (a maintained drop-in build of Google's WebRTC for Android — the
+  original `org.webrtc:google-webrtc` artifact was only ever published to
+  JCenter, which shut down in 2022) and OkHttp for the WebSocket signaling
+  connection.
 - **`ios/`** — Native iOS app (Swift/SwiftUI) using the
   [`GoogleWebRTC`](https://cocoapods.org/pods/GoogleWebRTC) CocoaPod and
   `URLSessionWebSocketTask` for signaling.
