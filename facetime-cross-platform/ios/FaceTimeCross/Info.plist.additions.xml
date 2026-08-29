@@ -1,0 +1,10 @@
+<!--
+  This project has no checked-in .xcodeproj (Xcode's project format isn't
+  practical to hand-author reliably). After creating the Xcode project per
+  ios/README.md, add these two keys to its Info.plist - iOS requires them
+  before it will grant camera/microphone access.
+-->
+<key>NSCameraUsageDescription</key>
+<string>FaceTime Cross needs camera access to make video calls.</string>
+<key>NSMicrophoneUsageDescription</key>
+<string>FaceTime Cross needs microphone access to make voice/video calls.</string>
