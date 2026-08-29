@@ -1,0 +1,13 @@
+{
+  "name": "facetime-cross-signaling-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebSocket signaling relay for the cross-platform WebRTC video calling app (Android + iOS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
