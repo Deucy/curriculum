@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Companion — parent dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<link rel="stylesheet" href="/static/parent.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <h1 id="page-title">Dashboard</h1>
+    <a href="/">&larr; Back to the child view</a>
+  </header>
+
+  <!-- Headline ------------------------------------------------------- -->
+  <section class="panel">
+    <p id="hero" class="hero-figure">—</p>
+    <p id="hero-label" class="hero-label">skills mastered</p>
+    <div id="tiles" class="tiles"></div>
+  </section>
+
+  <!-- Accuracy over time --------------------------------------------- -->
+  <section class="panel">
+    <h2>Accuracy per session</h2>
+    <p class="chart-note">
+      Each point is one finished session. A steady line near the top means the
+      difficulty is tuned about right — the companion aims for roughly 82%.
+    </p>
+    <div id="chart-area" class="chart-wrap"></div>
+    <div class="row">
+      <button id="toggle-table" class="linkish" aria-expanded="false">
+        Show the numbers
+      </button>
+    </div>
+    <div id="chart-table" hidden></div>
+  </section>
+
+  <!-- Needs attention ------------------------------------------------- -->
+  <section class="panel">
+    <h2>Worth a look</h2>
+    <div id="attention"></div>
+  </section>
+
+  <!-- Skills ---------------------------------------------------------- -->
+  <section class="panel">
+    <h2>What he knows</h2>
+    <div id="skills"></div>
+  </section>
+
+  <!-- Curiosity queue ------------------------------------------------- -->
+  <section class="panel">
+    <h2>His questions</h2>
+    <p class="help" style="margin-top:-8px;margin-bottom:14px">
+      Everything he asked. The ones marked <strong>waiting for you</strong> are
+      the ones the offline fact bank could not answer — they are yours to take
+      to the dinner table.
+    </p>
+    <div id="questions"></div>
+  </section>
+
+  <!-- School work ----------------------------------------------------- -->
+  <section class="panel">
+    <h2>School work</h2>
+    <p class="help" style="margin-top:-8px;margin-bottom:14px">
+      Add this week's spelling list or a few questions from his current topic.
+      They become real skills straight away — tracked and scheduled exactly
+      like the built-in ones.
+    </p>
+    <div id="custom-lists"></div>
+
+    <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px">
+      <div class="field">
+        <label for="list-title">List name</label>
+        <input id="list-title" type="text" placeholder="Week 12 spelling">
+      </div>
+      <div class="field">
+        <label for="list-kind">Kind</label>
+        <select id="list-kind">
+          <option value="spelling">Spelling — he hears the word and types it</option>
+          <option value="sight">Reading — he hears the word and picks it out</option>
+          <option value="quiz">Questions — your own question and answer</option>
+        </select>
+      </div>
+      <div class="field" id="words-field">
+        <label for="list-words">Words (one per line, or comma separated)</label>
+        <textarea id="list-words" placeholder="because&#10;friend&#10;their"></textarea>
+      </div>
+      <div class="field" id="quiz-field" hidden>
+        <label for="list-quiz">Questions</label>
+        <textarea id="list-quiz" placeholder="What do plants need to grow? | water | rocks, sand, socks"
+                  style="min-height:110px"></textarea>
+        <p class="help">
+          One per line: <code>question | correct answer | wrong, wrong, wrong</code>
+        </p>
+      </div>
+      <div class="row">
+        <button id="save-list" class="action">Save list</button>
+        <span id="save-status" class="help"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Under the hood --------------------------------------------------- -->
+  <section class="panel">
+    <h2>Under the hood</h2>
+    <dl id="model-info" class="kv"></dl>
+    <div class="row">
+      <button id="refit" class="action ghost">Re-fit the models now</button>
+      <span id="refit-status" class="help"></span>
+    </div>
+    <p class="help">
+      The knowledge model re-fits itself automatically as answers accumulate.
+      Forcing it here is only useful if you have just imported a lot of history.
+    </p>
+  </section>
+
+  <!-- Settings --------------------------------------------------------- -->
+  <section class="panel">
+    <h2>Settings</h2>
+    <div class="field" style="max-width:340px">
+      <label for="learner-name">His name</label>
+      <input id="learner-name" type="text">
+    </div>
+    <div class="row">
+      <button id="save-name" class="action ghost">Save</button>
+      <span id="name-status" class="help"></span>
+    </div>
+    <p class="help" id="data-note"></p>
+  </section>
+
+</div>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+<script src="/static/parent.js"></script>
+</body>
+</html>

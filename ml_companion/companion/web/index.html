@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Companion</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌟</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Start ---------------------------------------------------------- -->
+  <section id="screen-start" class="screen active">
+    <div class="hero">
+      <h1 id="greeting">Hello!</h1>
+      <p>Ready to play?</p>
+      <button id="start-button" class="big-button">Let's go</button>
+      <div class="ask-bar">
+        <button id="ask-open-start" class="big-button secondary">
+          I have a question
+        </button>
+      </div>
+    </div>
+    <p class="footnote"><a href="/parent">Grown-ups</a></p>
+  </section>
+
+  <!-- Question ------------------------------------------------------- -->
+  <section id="screen-question" class="screen">
+    <div class="topbar">
+      <div id="progress" class="progress" aria-label="Progress through this round"></div>
+      <button id="replay" class="icon-button" title="Say it again" aria-label="Say it again">&#128266;</button>
+    </div>
+
+    <div class="card">
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <p id="prompt" class="prompt"></p>
+
+      <div id="choices" class="choices"></div>
+
+      <div id="typed" class="typed" hidden>
+        <input id="typed-input" type="text" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" aria-label="Your answer">
+        <div id="keypad" class="keypad" hidden></div>
+        <button id="typed-submit" class="big-button">Check it</button>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="ask-bar">
+      <button id="ask-open" class="big-button secondary">I have a question</button>
+    </div>
+  </section>
+
+  <!-- Finished ------------------------------------------------------- -->
+  <section id="screen-done" class="screen">
+    <div class="hero">
+      <h1 id="done-title">Nice work!</h1>
+      <div id="stars" class="stars"></div>
+      <p id="tally" class="tally"></p>
+      <button id="again-button" class="big-button">Play again</button>
+      <div class="ask-bar">
+        <button id="ask-open-done" class="big-button secondary">I have a question</button>
+      </div>
+    </div>
+    <p class="footnote"><a href="/parent">Grown-ups</a></p>
+  </section>
+
+</div>
+
+<!-- Curiosity journal ------------------------------------------------ -->
+<div id="ask-modal" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <h2 id="ask-title">What do you want to know?</h2>
+    <textarea id="ask-text" placeholder="Type your question..."
+              aria-label="Your question"></textarea>
+    <div id="ask-answer" class="answer-text" hidden></div>
+    <div class="modal-actions">
+      <button id="ask-send" class="big-button">Ask</button>
+      <button id="ask-close" class="big-button secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
