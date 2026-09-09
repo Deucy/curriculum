@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Budget — Project &amp; Task Time Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">TB</span>
+        <span class="brand-name">Time Budget</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#/dashboard" data-nav="dashboard">Dashboard <span class="badge" id="nav-alert-count" hidden></span></a>
+        <a href="#/projects" data-nav="projects">Projects</a>
+        <a href="#/log" data-nav="log">Time log</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-sm" id="btn-export">Export data</button>
+        <button class="btn btn-ghost btn-sm" id="btn-import">Import data</button>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <p class="muted tiny">Saved in this browser only.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="timerbar" class="timerbar" hidden></div>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <dialog id="dialog" class="dialog">
+    <form method="dialog" id="dialog-form"></form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
